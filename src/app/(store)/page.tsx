@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/home/HeroSection";
+import { ShowcaseHeroSection } from "@/components/home/ShowcaseHeroSection";
 import {
   BestSellersSection,
   CategoryGridSection,
@@ -15,6 +16,7 @@ import {
 export default function HomePage() {
   return (
     <main id="main-content">
+      <ShowcaseHeroSection />
       <HeroSection />
       <PillarsSection />
       <EditorialNewArrivalsSection />

@@ -185,8 +185,13 @@ export function HeroSection() {
       className="relative border-b border-border bg-background text-foreground outline-none lg:h-[calc(100dvh-4rem)] lg:overflow-hidden"
     >
       <div className="mx-auto flex h-full max-w-[1600px] flex-col lg:flex-row">
-        {/* MAIN RUNWAY STAGE (Unified Studio Backdrop) */}
-        <div className="relative flex flex-1 min-w-0 min-h-0 flex-col justify-between overflow-hidden px-4 py-4 sm:px-8 sm:py-5 lg:px-10 lg:py-6 text-foreground bg-[radial-gradient(ellipse_75%_65%_at_50%_48%,#ffffff_0%,#f5f2eb_58%,#eae5da_100%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_48%,#262421_0%,#171614_60%,#0f0e0d_100%)]">
+        {/* MAIN RUNWAY STAGE (Blends from Section 1's travertine tone into Studio Backdrop) */}
+        <div className="relative flex flex-1 min-w-0 min-h-0 flex-col justify-between overflow-hidden px-4 py-4 sm:px-8 sm:py-5 lg:px-10 lg:py-6 text-foreground bg-[linear-gradient(to_bottom,#e3d9c8_0%,#f5f2eb_38%,#eae5da_100%)] dark:bg-[linear-gradient(to_bottom,#171512_0%,#171614_42%,#0f0e0d_100%)]">
+          {/* Subtle Studio Spotlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(255,255,255,0.68)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(38,36,33,0.72)_0%,transparent_72%)]"
+          />
           {/* Editorial Header */}
           <div className="z-10 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div className="max-w-lg">
@@ -195,10 +200,10 @@ export function HeroSection() {
                 <span aria-hidden="true">·</span>
                 <span className="text-accent">لوک‌بوک زنانه و مردانه</span>
               </span>
-              <h1 className="mt-1.5 text-2xl sm:text-3xl xl:text-4xl font-light tracking-tight leading-[1.18] text-foreground">
+              <h2 className="mt-1.5 text-2xl sm:text-3xl xl:text-4xl font-light tracking-tight leading-[1.18] text-foreground">
                 فصل را، <span className="font-extrabold">استایل به استایل</span>{" "}
                 ببینید.
-              </h1>
+              </h2>
             </div>
 
             <div className="max-w-xs text-[11px] sm:text-xs leading-relaxed text-muted-foreground">
