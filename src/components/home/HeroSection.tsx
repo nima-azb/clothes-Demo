@@ -193,28 +193,11 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(255,255,255,0.68)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(38,36,33,0.72)_0%,transparent_72%)]"
           />
           {/* Editorial Header */}
-          <div className="z-10 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-lg">
-              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-muted-foreground">
-                <span>پاییز و زمستان ۱۴۰۵</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-accent">لوک‌بوک زنانه و مردانه</span>
-              </span>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl xl:text-4xl font-light tracking-tight leading-[1.18] text-foreground">
-                فصل را، <span className="font-extrabold">استایل به استایل</span>{" "}
-                ببینید.
-              </h2>
-            </div>
-
-            <div className="max-w-xs text-[11px] sm:text-xs leading-relaxed text-muted-foreground">
-              <p>
-                روی شماره‌های هر استایل کلیک کنید یا کل استایل را با{" "}
-                <span className="font-semibold text-foreground">
-                  {toPersianDigits(BUNDLE_DISCOUNT_PERCENT)}٪ تخفیف
-                </span>{" "}
-                یکجا به سبد اضافه کنید.
-              </p>
-            </div>
+          <div className="z-10">
+            <h2 className="text-2xl sm:text-3xl xl:text-4xl font-light tracking-tight leading-[1.18] text-foreground">
+              فصل را، <span className="font-extrabold">استایل به استایل</span>{" "}
+              ببینید.
+            </h2>
           </div>
 
           {/* Runway Carousel — Models glide directly over the unified studio backdrop */}
@@ -326,24 +309,18 @@ export function HeroSection() {
 
           {/* Bottom Runway Controls & Active Look Label */}
           <div className="z-10 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3">
-            <div className="flex items-baseline gap-3">
-              <span className="text-xl sm:text-2xl font-light tracking-tight text-muted-foreground tabular-nums">
-                {activeLook.number}
-              </span>
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-sm sm:text-base font-semibold text-foreground">
-                    {activeLook.title}
-                  </p>
-                  <span className="rounded-full bg-foreground/8 px-2 py-0.5 text-[10px] font-semibold text-foreground/80">
-                    {activeLook.genderLabel}
-                  </span>
-                </div>
-                <p className="text-[11px] text-muted-foreground">
-                  لوک {activeLook.number} از {toPersianDigits(LOOKS.length)} ·{" "}
-                  {activeLook.subtitle}
+            <div>
+              <div className="flex items-center gap-2">
+                <p className="text-sm sm:text-base font-semibold text-foreground">
+                  {activeLook.title}
                 </p>
+                <span className="rounded-full bg-foreground/8 px-2 py-0.5 text-[10px] font-semibold text-foreground/80">
+                  {activeLook.genderLabel}
+                </span>
               </div>
+              <p className="text-[11px] text-muted-foreground">
+                {activeLook.subtitle}
+              </p>
             </div>
 
             <div className="flex items-center gap-3">
@@ -397,16 +374,10 @@ export function HeroSection() {
           <div className="shrink-0 border-b border-border px-5 py-3.5 sm:px-6">
             <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider text-muted-foreground">
               <span>پوشیدن این استایل · {activeLook.genderLabel}</span>
-              <span>{toPersianDigits(activePieces.length)} آیتم</span>
             </div>
-            <div className="mt-1 flex items-baseline gap-2.5">
-              <span className="text-base font-light text-muted-foreground tabular-nums">
-                {activeLook.number}
-              </span>
-              <h2 className="text-base sm:text-lg font-bold text-foreground">
-                {activeLook.title}
-              </h2>
-            </div>
+            <h2 className="mt-1 text-base sm:text-lg font-bold text-foreground">
+              {activeLook.title}
+            </h2>
           </div>
 
           {/* Pieces List */}

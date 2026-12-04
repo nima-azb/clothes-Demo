@@ -152,14 +152,17 @@ export function Header() {
     <>
       <header
         onMouseLeave={() => setActiveDropdown(null)}
-        className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-300",
-          scrolled || activeDropdown
-            ? "bg-surface/85 backdrop-blur-xl border-b border-border/80 shadow-xs"
-            : "bg-surface/35 backdrop-blur-md border-b border-transparent"
-        )}
+        className="fixed top-0 inset-x-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none"
       >
-        <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+        <div
+          className={cn(
+            "pointer-events-auto relative mx-auto max-w-5xl rounded-full transition-all duration-300",
+            scrolled || activeDropdown
+              ? "bg-[#ede4d5]/90 dark:bg-surface-muted/90 backdrop-blur-xl border border-accent/25 shadow-lg shadow-black/5 dark:shadow-black/30"
+              : "bg-surface/25 backdrop-blur-xl border border-white/40 dark:border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
+          )}
+        >
+          <div className="flex h-12 sm:h-14 items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
           {/* Start (Right in RTL): Mobile Menu + Primary Nav */}
           <div className="flex items-center gap-1 sm:gap-2 lg:gap-6">
             <IconButton
@@ -346,12 +349,13 @@ export function Header() {
               </span>
             </div>
           </div>
+          </div>
         </div>
 
         {/* Mega-Dropdown Panel (Overlays without shifting layout) */}
         {activeDropdown && (
-          <div className="hidden lg:block absolute top-full inset-x-0 z-40 border-t border-border/70 bg-surface/95 backdrop-blur-xl shadow-lg">
-            <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-8 py-7">
+          <div className="pointer-events-auto hidden lg:block absolute top-full inset-x-3 sm:inset-x-6 z-40 mt-2">
+            <div className="mx-auto grid max-w-5xl grid-cols-12 gap-8 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-xl px-8 py-7 shadow-2xl">
               <div className="col-span-3 flex flex-col gap-3">
                 <h3 className="text-[11px] font-bold tracking-wider text-muted-foreground">
                   {activeDropdown === "sale" ? "فروش ویژه" : "فروشگاه"}

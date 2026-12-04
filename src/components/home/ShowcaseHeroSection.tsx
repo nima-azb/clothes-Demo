@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button, cn, formatToman, toPersianDigits } from "@/design-system";
+import { Button, cn } from "@/design-system";
 import { PRODUCTS } from "@/data/catalog";
 import type { Product } from "@/types/store";
 
@@ -149,7 +149,7 @@ export function ShowcaseHeroSection() {
       onBlur={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      className="relative overflow-hidden bg-background text-foreground outline-none h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4rem)] min-h-[580px]"
+      className="relative overflow-hidden bg-background text-foreground outline-none h-[100dvh] min-h-[620px]"
     >
       {/* FULL-SCREEN BOUTIQUE / FITTING ROOM BACKGROUND */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -174,7 +174,7 @@ export function ShowcaseHeroSection() {
 
       {/* MAIN FULL-SCREEN STAGE CONTENT */}
       <div
-        className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-4 py-6 sm:px-8 sm:py-8 lg:px-14 lg:py-10 select-none touch-pan-y"
+        className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-between px-4 pt-20 pb-6 sm:px-8 sm:pt-24 sm:pb-8 lg:px-14 lg:pt-24 lg:pb-10 select-none touch-pan-y"
         onPointerDown={(e) => {
           dragStartXRef.current = e.clientX;
         }}
@@ -203,29 +203,13 @@ export function ShowcaseHeroSection() {
             >
               {/* RIGHT IN RTL (Start): Editorial Headline, Subtitle & CTA */}
               <div className="w-full max-w-md text-center lg:text-right lg:w-[380px] xl:w-[440px] z-20 flex flex-col items-center lg:items-start">
-                <span className="inline-flex items-center gap-2 rounded-full bg-surface/80 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur-md shadow-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {activeSlide.eyebrow}
-                </span>
-
-                <h1 className="mt-3 text-2xl sm:text-3xl xl:text-[2.5rem] font-extrabold tracking-tight leading-[1.2] text-foreground drop-shadow-xs">
+                <h1 className="text-2xl sm:text-3xl xl:text-[2.5rem] font-extrabold tracking-tight leading-[1.2] text-foreground drop-shadow-xs">
                   {activeSlide.headline}
                 </h1>
 
                 <p className="mt-2 text-xs sm:text-base leading-relaxed text-foreground/80 max-w-sm">
                   {activeSlide.subtitle}
                 </p>
-
-                <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                  <div className="text-sm sm:text-base font-bold text-foreground">
-                    {formatToman(activeSlide.product.price)}
-                  </div>
-                  {activeSlide.product.compareAtPrice && (
-                    <span className="text-xs text-muted-foreground line-through">
-                      {formatToman(activeSlide.product.compareAtPrice)}
-                    </span>
-                  )}
-                </div>
 
                 <div className="mt-5 flex items-center gap-3">
                   <Link href={`/products/${activeSlide.product.slug}`}>
@@ -316,11 +300,6 @@ export function ShowcaseHeroSection() {
                 transition={{ duration: 0.4, ease: LUXURY_EASE }}
               />
             </div>
-
-            <span className="text-[11px] font-semibold tracking-wider text-foreground/80 tabular-nums">
-              {toPersianDigits(String(activeIndex + 1).padStart(2, "0"))} /{" "}
-              {toPersianDigits(String(totalSlides).padStart(2, "0"))}
-            </span>
           </div>
 
           <button

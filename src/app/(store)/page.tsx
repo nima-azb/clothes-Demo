@@ -1,33 +1,33 @@
-import { HeroSection } from "@/components/home/HeroSection";
 import { ShowcaseHeroSection } from "@/components/home/ShowcaseHeroSection";
-import {
-  BestSellersSection,
-  CategoryGridSection,
-  CloserLookSection,
-  DiscoverPromoSection,
-  EditorialNewArrivalsSection,
-  NewDropsSection,
-  OfferBannerSection,
-  PillarsSection,
-  ReviewsSection,
-  SpotlightSection,
-} from "@/components/home/HomeSections";
+import { CategoryGridSection } from "@/components/home/CategoryGridSection";
+import { SpecialSalesSection } from "@/components/home/SpecialSalesSection";
+import { EditorialNewArrivalsSection } from "@/components/home/EditorialNewArrivalsSection";
+import { HeroSection } from "@/components/home/HeroSection";
+import { NewDropsSection } from "@/components/home/NewDropsSection";
+import { TwoPartBannerSection } from "@/components/home/TwoPartBannerSection";
+import { ShirtsCarouselSection } from "@/components/home/ShirtsCarouselSection";
+import { BestSellersSection } from "@/components/home/BestSellersSection";
+import { OfferBannerSection } from "@/components/home/OfferBannerSection";
+import { ShoesCarouselSection } from "@/components/home/ShoesCarouselSection";
+import { ReviewsSection } from "@/components/home/ReviewsSection";
+import { FaqSection } from "@/components/home/FaqSection";
 
 export default function HomePage() {
   return (
     <main id="main-content">
       <ShowcaseHeroSection />
-      <HeroSection />
-      <PillarsSection />
-      <EditorialNewArrivalsSection />
       <CategoryGridSection />
+      <SpecialSalesSection />
+      <EditorialNewArrivalsSection />
+      <HeroSection />
       <NewDropsSection />
-      <OfferBannerSection />
+      <TwoPartBannerSection />
+      <ShirtsCarouselSection />
       <BestSellersSection />
-      <SpotlightSection />
-      <CloserLookSection />
+      <OfferBannerSection />
+      <ShoesCarouselSection />
       <ReviewsSection />
-      <DiscoverPromoSection />
+      <FaqSection />
     </main>
   );
 }

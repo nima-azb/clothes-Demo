@@ -327,36 +327,6 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const PILLARS = [
-  {
-    roman: "I",
-    eyebrow: "انتخاب اول",
-    title: "دست‌چین‌شده",
-    body: "قطعه‌هایی انتخاب‌شده از برندهای معتبر؛ فقط لباس‌هایی که خودمان با اطمینان می‌پوشیم.",
-    productTitle: "ترنچ‌کت پشمی شترمرغی",
-    imageSrc: "/images/products/trench-coat.jpg",
-    href: "/shop?category=jackets-outerwear",
-  },
-  {
-    roman: "II",
-    eyebrow: "انتخاب دوم",
-    title: "مدرن و مینیمال",
-    body: "سیلوئت‌های امروزی که در حرکت به اندازه ویترین خوش‌فرم و چشم‌نواز هستند؛ بی‌هیاهو و ماندگار.",
-    productTitle: "پیراهن لینن کلاسیک بژ",
-    imageSrc: "/images/products/linen-shirt.jpg",
-    href: "/shop?category=shirts",
-  },
-  {
-    roman: "III",
-    eyebrow: "انتخاب سوم",
-    title: "سنجیده و اصیل",
-    body: "هر کالکشن پیش از عرضه با دقت بررسی می‌شود. بدون شلوغی اضافه، تنها قطعاتی که ارزش جایگاهشان را دارند.",
-    productTitle: "نیم‌بوت چلسی جیر عسلی",
-    imageSrc: "/images/products/chelsea-boots.jpg",
-    href: "/shop?category=shoes-sneakers",
-  },
-];
-
 export const CUSTOMER_REVIEWS: CustomerReview[] = [
   {
     id: "r1",
