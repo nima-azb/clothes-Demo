@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button, Heading, IconButton, ProductCard, Text } from "@/design-system";
+import { ArrowLeft } from "lucide-react";
+import { Heading, ProductCard } from "@/design-system";
 import { PRODUCTS } from "@/data/catalog";
 import { useCartStore } from "@/store/useCartStore";
 import { useTryOnStore } from "@/store/useTryOnStore";
@@ -18,7 +18,10 @@ export function NewDropsSection() {
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const addTryOn = useTryOnStore((s) => s.addProduct);
 
-  const drops = React.useMemo(() => PRODUCTS.filter((p) => p.isNew).slice(0, 8), []);
+  const drops = React.useMemo(
+    () => PRODUCTS.filter((p) => p.isNew).slice(0, 8),
+    [],
+  );
   const trackRef = React.useRef<HTMLDivElement | null>(null);
   const [isPaused, setIsPaused] = React.useState(false);
 
@@ -60,34 +63,16 @@ export function NewDropsSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
           <Heading as="h2" size="xl">
-            ویترین <span className="text-accent">جدید</span>
+            ویترین جدید
           </Heading>
-          <Text variant="muted" className="mt-1.5 max-w-lg text-xs sm:text-sm">
-            تازه‌رسیده‌های فصل، طراحی‌شده برای استایل، راحتی و ماندگاری طولانی.
-          </Text>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <IconButton
-            label="قبلی"
-            variant="outline"
-            size="sm"
-            onClick={() => scrollStep("prev")}
+          <Link
+            href="/shop?sort=newest"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-accent transition-colors shrink-0"
           >
-            <ChevronRight className="h-4 w-4" />
-          </IconButton>
-          <IconButton
-            label="بعدی"
-            variant="outline"
-            size="sm"
-            onClick={() => scrollStep("next")}
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </IconButton>
-          <Link href="/shop?sort=newest">
-            <Button variant="outline" size="sm">
-              <span>مشاهده همه</span>
-              <ArrowLeft className="h-3.5 w-3.5" />
-            </Button>
+            <span>مشاهده همه</span>
+            <ArrowLeft className="h-4 w-4" />
           </Link>
         </div>
       </div>

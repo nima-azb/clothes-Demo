@@ -2,14 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { Badge, formatToman, toPersianDigits } from "@/design-system";
 import { PRODUCTS } from "@/data/catalog";
 
 /**
  * 8. Shirts & Blouses ("شومیز") Carousel
  * Structured horizontal strip with underlined section title, divider-separated cards,
- * floating side arrows, and discount/price footer in the site palette.
+ * and discount/price footer in the site palette.
  */
 export function ShirtsCarouselSection() {
   const shirts = React.useMemo(() => {
@@ -20,22 +20,12 @@ export function ShirtsCarouselSection() {
     return [...primary, ...extras].slice(0, 8);
   }, []);
 
-  const trackRef = React.useRef<HTMLDivElement | null>(null);
-
-  const scrollStep = (direction: "next" | "prev") => {
-    const el = trackRef.current;
-    if (!el) return;
-    const firstCard = el.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth : 240;
-    el.scrollBy({ left: direction === "next" ? -step : step, behavior: "smooth" });
-  };
-
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="rounded-2xl border border-border bg-surface overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between border-b border-border px-5 pt-4">
-          <h2 className="border-b-2 border-accent pb-3 text-base sm:text-lg font-bold text-foreground">
+          <h2 className="border-b-2 border-accent pb-3 text-[20px] font-bold text-foreground">
             شومیز
           </h2>
 
@@ -48,30 +38,9 @@ export function ShirtsCarouselSection() {
           </Link>
         </div>
 
-        {/* Carousel Track + Floating Edge Arrows */}
+        {/* Carousel Track */}
         <div className="relative">
-          <button
-            type="button"
-            onClick={() => scrollStep("prev")}
-            aria-label="قبلی"
-            className="flex absolute top-1/2 -translate-y-1/2 start-3 z-10 h-9 w-9 items-center justify-center rounded-full bg-surface/95 text-foreground border border-border shadow-md transition-transform hover:scale-105"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollStep("next")}
-            aria-label="بعدی"
-            className="flex absolute top-1/2 -translate-y-1/2 end-3 z-10 h-9 w-9 items-center justify-center rounded-full bg-surface/95 text-foreground border border-border shadow-md transition-transform hover:scale-105"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          <div
-            ref={trackRef}
-            className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory divide-x divide-x-reverse divide-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
+          <div className="flex overflow-x-auto scroll-smooth snap-x snap-mandatory divide-x divide-x-reverse divide-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {shirts.map((product) => {
               const discountPercent =
                 product.compareAtPrice && product.compareAtPrice > product.price

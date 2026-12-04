@@ -182,19 +182,20 @@ export function HeroSection() {
       aria-label="لوک‌بوک تعاملی فصل"
       onKeyDown={handleKeyDown}
       tabIndex={0}
-      className="relative border-b border-border bg-background text-foreground outline-none lg:h-[calc(100dvh-4rem)] lg:overflow-hidden"
+      className="relative border-b border-border text-foreground outline-none lg:h-[calc(100dvh-4rem)] lg:overflow-hidden bg-[linear-gradient(to_bottom,#e3d9c8_0%,#f5f2eb_38%,#eae5da_100%)] dark:bg-[linear-gradient(to_bottom,#171512_0%,#171614_42%,#0f0e0d_100%)]"
     >
-      <div className="mx-auto flex h-full max-w-[1600px] flex-col lg:flex-row">
-        {/* MAIN RUNWAY STAGE (Blends from Section 1's travertine tone into Studio Backdrop) */}
-        <div className="relative flex flex-1 min-w-0 min-h-0 flex-col justify-between overflow-hidden px-4 py-4 sm:px-8 sm:py-5 lg:px-10 lg:py-6 text-foreground bg-[linear-gradient(to_bottom,#e3d9c8_0%,#f5f2eb_38%,#eae5da_100%)] dark:bg-[linear-gradient(to_bottom,#171512_0%,#171614_42%,#0f0e0d_100%)]">
-          {/* Subtle Studio Spotlight */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(255,255,255,0.68)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(38,36,33,0.72)_0%,transparent_72%)]"
-          />
+      {/* Full-Width Subtle Studio Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(255,255,255,0.68)_0%,transparent_72%)] dark:bg-[radial-gradient(ellipse_75%_65%_at_50%_54%,rgba(38,36,33,0.72)_0%,transparent_72%)]"
+      />
+
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col lg:flex-row lg:items-center gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-6">
+        {/* MAIN RUNWAY STAGE (Content aligned with site container; background is full-width) */}
+        <div className="relative flex flex-1 min-w-0 min-h-0 h-full flex-col justify-between overflow-hidden text-foreground">
           {/* Editorial Header */}
           <div className="z-10">
-            <h2 className="text-2xl sm:text-3xl xl:text-4xl font-light tracking-tight leading-[1.18] text-foreground">
+            <h2 className="text-[20px] font-light tracking-tight leading-[1.3] text-foreground">
               فصل را، <span className="font-extrabold">استایل به استایل</span>{" "}
               ببینید.
             </h2>
@@ -368,14 +369,14 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* RIGHT/END SIDEBAR: "WEAR IT" (پوشیدن این استایل) */}
-        <aside className="flex w-full shrink-0 flex-col justify-between border-t border-border bg-surface lg:h-full lg:min-h-0 lg:w-[390px] xl:w-[420px] lg:border-t-0 lg:border-s">
+        {/* LEFT/END SIDEBAR: Rounded overlay card aligned with site left margin */}
+        <aside className="flex w-full shrink-0 flex-col justify-between rounded-2xl border border-border bg-surface shadow-xl overflow-hidden lg:h-full lg:min-h-0 lg:w-[380px] xl:w-[410px]">
           {/* Sidebar Header */}
           <div className="shrink-0 border-b border-border px-5 py-3.5 sm:px-6">
             <div className="flex items-center justify-between text-[11px] font-semibold tracking-wider text-muted-foreground">
               <span>پوشیدن این استایل · {activeLook.genderLabel}</span>
             </div>
-            <h2 className="mt-1 text-base sm:text-lg font-bold text-foreground">
+            <h2 className="mt-1 text-[20px] font-bold text-foreground">
               {activeLook.title}
             </h2>
           </div>

@@ -13,8 +13,8 @@ export function OfferBannerSection() {
           <span className="inline-block text-xs font-semibold tracking-wider text-accent">
             پیشنهاد ویژه فصلی
           </span>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-bold leading-tight">
-            تا <span className="text-accent">۵۰٪ تخفیف</span> روی منتخب فصل
+          <h2 className="mt-2 text-[20px] font-bold leading-tight">
+            تا ۵۰٪ تخفیف روی منتخب فصل
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-primary-foreground/75 leading-relaxed">
             فروش ویژه برای مدت محدود روی اقلام برگزیده. فرصت را از دست ندهید و

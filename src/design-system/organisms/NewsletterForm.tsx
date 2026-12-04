@@ -58,7 +58,7 @@ export function NewsletterForm({
       <div className="flex items-stretch gap-2">
         <Input
           type="email"
-          dir="ltr"
+          dir={email ? "ltr" : "rtl"}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={placeholder}

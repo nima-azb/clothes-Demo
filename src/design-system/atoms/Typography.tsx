@@ -9,9 +9,9 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
 }
 
 const headingSizeClasses: Record<NonNullable<HeadingProps["size"]>, string> = {
-  display: "text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.2]",
-  xl: "text-2xl sm:text-4xl font-bold tracking-tight leading-[1.25]",
-  lg: "text-xl sm:text-2xl font-semibold leading-[1.35]",
+  display: "text-[20px] font-bold tracking-tight leading-[1.3]",
+  xl: "text-[20px] font-bold tracking-tight leading-[1.3]",
+  lg: "text-[20px] font-semibold leading-[1.35]",
   md: "text-lg font-semibold leading-[1.4]",
   sm: "text-base font-semibold leading-[1.4]",
 };

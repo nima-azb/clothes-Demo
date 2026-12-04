@@ -20,7 +20,7 @@ export function EditorialNewArrivalsSection() {
   const featuredNew = PRODUCTS.slice(0, 2);
 
   return (
-    <section className="border-y border-border bg-surface-muted/40">
+    <section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Editorial Feature Card */}

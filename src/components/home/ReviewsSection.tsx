@@ -7,11 +7,11 @@ import { CUSTOMER_REVIEWS } from "@/data/catalog";
  */
 export function ReviewsSection() {
   return (
-    <section className="border-t border-border bg-surface-muted/40 py-14 sm:py-20">
+    <section className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-10">
           <Heading as="h2" size="xl">
-            تجربه <span className="text-accent">مشتریان</span>
+            تجربه مشتریان
           </Heading>
         </div>
 

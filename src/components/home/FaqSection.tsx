@@ -38,7 +38,7 @@ export function FaqSection() {
     <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div className="text-center mb-10">
         <Heading as="h2" size="xl">
-          سوالات <span className="text-accent">متداول</span>
+          سوالات متداول
         </Heading>
       </div>
 

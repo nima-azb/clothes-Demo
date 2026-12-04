@@ -29,6 +29,7 @@ import {
 } from "@/design-system";
 import { FREE_SHIPPING_THRESHOLD, PRODUCTS } from "@/data/catalog";
 import { useCartStore } from "@/store/useCartStore";
+import { useTryOnStore } from "@/store/useTryOnStore";
 
 type DropdownKey = "shop" | "new" | "sale" | null;
 
@@ -207,24 +208,14 @@ export function Header() {
 
               <button
                 type="button"
-                onMouseEnter={() => setActiveDropdown("new")}
-                onClick={() =>
-                  setActiveDropdown((prev) => (prev === "new" ? null : "new"))
-                }
-                className={cn(
-                  "inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors cursor-pointer",
-                  activeDropdown === "new"
-                    ? "text-accent"
-                    : "text-foreground/85 hover:text-foreground"
-                )}
+                onMouseEnter={() => setActiveDropdown(null)}
+                onClick={() => {
+                  setActiveDropdown(null);
+                  useTryOnStore.getState().open();
+                }}
+                className="inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-foreground/85 hover:text-foreground transition-colors cursor-pointer"
               >
-                <span>جدیدترین‌ها</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200",
-                    activeDropdown === "new" && "rotate-180"
-                  )}
-                />
+                <span>اتاق پرو</span>
               </button>
 
               <button
