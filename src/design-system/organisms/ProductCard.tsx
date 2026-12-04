@@ -51,7 +51,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-lg border border-border/70 bg-surface overflow-hidden transition-all duration-200 hover:border-foreground/30",
+        "group flex flex-col rounded-2xl border border-border/80 bg-surface overflow-hidden shadow-[0_2px_10px_rgba(20,20,19,0.03)] dark:shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-[0_12px_28px_rgba(20,20,19,0.08)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)]",
         className
       )}
     >
@@ -61,12 +61,17 @@ export function ProductCard({
           <img
             src={imageSrc}
             alt={imageAlt || title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         </Link>
 
         {/* Badges */}
-        <div className="absolute top-3 start-3 flex flex-col gap-1.5">
+        <div className="absolute top-3 start-3 flex flex-col gap-1.5 pointer-events-none">
           {isSale && <Badge variant="sale">تخفیف ویژه</Badge>}
           {isNew && <Badge variant="new">جدید</Badge>}
         </div>

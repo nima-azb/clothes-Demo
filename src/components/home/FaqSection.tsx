@@ -36,9 +36,17 @@ export function FaqSection() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div className="text-center mb-10">
-        <Heading as="h2" size="xl">
-          سوالات متداول
+      <div className="text-center mb-10 sm:mb-12">
+        <div
+          className="mx-auto mb-3 h-[2px] w-10 bg-accent"
+          aria-hidden="true"
+        />
+        <Heading
+          as="h2"
+          size="xl"
+          className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+        >
+          پرسش‌های رایج پیش از خرید
         </Heading>
       </div>
 

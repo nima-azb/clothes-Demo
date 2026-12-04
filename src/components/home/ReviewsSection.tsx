@@ -1,5 +1,5 @@
-import { Quote } from "lucide-react";
-import { Avatar, Heading, RatingBadge } from "@/design-system";
+import { Quote, User } from "lucide-react";
+import { Heading, RatingBadge } from "@/design-system";
 import { CUSTOMER_REVIEWS } from "@/data/catalog";
 
 /**
@@ -9,10 +9,24 @@ export function ReviewsSection() {
   return (
     <section className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <Heading as="h2" size="xl">
-            تجربه مشتریان
-          </Heading>
+        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+          <div className="flex items-center justify-center gap-4">
+            <span
+              className="hidden sm:block h-px w-10 bg-border"
+              aria-hidden="true"
+            />
+            <Heading
+              as="h2"
+              size="xl"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+            >
+              تجربه مشتریان
+            </Heading>
+            <span
+              className="hidden sm:block h-px w-10 bg-border"
+              aria-hidden="true"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -32,7 +46,12 @@ export function ReviewsSection() {
               </div>
 
               <div className="flex items-center gap-3 pt-4 border-t border-border/70">
-                <Avatar alt={review.name} size="md" />
+                <div
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface-muted text-foreground"
+                >
+                  <User className="h-4 w-4" />
+                </div>
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-foreground">
                     {review.name}

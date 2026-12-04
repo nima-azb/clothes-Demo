@@ -194,11 +194,18 @@ export function HeroSection() {
         {/* MAIN RUNWAY STAGE (Content aligned with site container; background is full-width) */}
         <div className="relative flex flex-1 min-w-0 min-h-0 h-full flex-col justify-between overflow-hidden text-foreground">
           {/* Editorial Header */}
-          <div className="z-10">
-            <h2 className="text-[20px] font-light tracking-tight leading-[1.3] text-foreground">
-              فصل را، <span className="font-extrabold">استایل به استایل</span>{" "}
-              ببینید.
-            </h2>
+          <div className="z-10 space-y-1">
+            <div className="flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+
+              <h2 className="text-xl sm:text-2xl lg:text-[26px] font-light tracking-tight leading-[1.3] text-foreground">
+                ترکیب لباس‌ها را،{" "}
+                <span className="font-extrabold">یک‌جا و روی مدل</span> ببینید.
+              </h2>
+            </div>
           </div>
 
           {/* Runway Carousel — Models glide directly over the unified studio backdrop */}

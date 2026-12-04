@@ -33,7 +33,6 @@ export function NewDropsSection() {
     const maxScroll = el.scrollWidth - el.clientWidth;
 
     if (direction === "next") {
-      // In RTL, scrolling forward goes negative in scrollLeft on modern browsers
       const current = Math.abs(el.scrollLeft);
       if (current >= maxScroll - 8) {
         el.scrollTo({ left: 0, behavior: "smooth" });
@@ -60,9 +59,14 @@ export function NewDropsSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5 mb-8 sm:mb-10">
         <div>
-          <Heading as="h2" size="xl">
+          <div className="mb-2.5 h-[2px] w-10 bg-accent" aria-hidden="true" />
+          <Heading
+            as="h2"
+            size="xl"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+          >
             ویترین جدید
           </Heading>
         </div>
@@ -81,7 +85,7 @@ export function NewDropsSection() {
         ref={trackRef}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {drops.map((product) => (
           <div

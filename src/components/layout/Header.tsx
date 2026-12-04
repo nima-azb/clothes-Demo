@@ -88,7 +88,10 @@ export function Header() {
   } = useCartStore();
 
   const totalCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const subtotal = cartItems.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0,
+  );
   const freeShippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
   const accountRef = React.useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function Header() {
   const isDark = React.useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.classList.contains("dark"),
-    () => false
+    () => false,
   );
 
   // Track scroll position for glassy -> solid frosted transition
@@ -123,7 +126,10 @@ export function Header() {
   React.useEffect(() => {
     if (!accountOpen) return;
     const onClickOutside = (e: MouseEvent) => {
-      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+      if (
+        accountRef.current &&
+        !accountRef.current.contains(e.target as Node)
+      ) {
         setAccountOpen(false);
       }
     };
@@ -145,7 +151,7 @@ export function Header() {
       (item) =>
         item.title.includes(q) ||
         item.categoryName.includes(q) ||
-        item.description.includes(q)
+        item.description.includes(q),
     );
   }, [searchQuery]);
 
@@ -160,186 +166,195 @@ export function Header() {
             "pointer-events-auto relative mx-auto max-w-5xl rounded-full transition-all duration-300",
             scrolled || activeDropdown
               ? "bg-[#ede4d5]/90 dark:bg-surface-muted/90 backdrop-blur-xl border border-accent/25 shadow-lg shadow-black/5 dark:shadow-black/30"
-              : "bg-surface/25 backdrop-blur-xl border border-white/40 dark:border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
+              : "bg-surface/25 backdrop-blur-xl border border-white/40 dark:border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.08)]",
           )}
         >
           <div className="flex h-12 sm:h-14 items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
-          {/* Start (Right in RTL): Mobile Menu + Primary Nav */}
-          <div className="flex items-center gap-1 sm:gap-2 lg:gap-6">
-            <IconButton
-              label="باز کردن منو"
-              variant="ghost"
-              size="sm"
-              className="lg:hidden"
-              onClick={() => setMobileMenuOpen(true)}
-            >
-              <Menu className="h-5 w-5" />
-            </IconButton>
-
-            <nav aria-label="منوی اصلی" className="hidden lg:flex items-center gap-6">
-              <Link
-                href="/"
-                className="text-xs font-semibold tracking-wide text-foreground/85 hover:text-foreground transition-colors"
-              >
-                خانه
-              </Link>
-
-              <button
-                type="button"
-                onMouseEnter={() => setActiveDropdown("shop")}
-                onClick={() =>
-                  setActiveDropdown((prev) => (prev === "shop" ? null : "shop"))
-                }
-                className={cn(
-                  "inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors cursor-pointer",
-                  activeDropdown === "shop"
-                    ? "text-accent"
-                    : "text-foreground/85 hover:text-foreground"
-                )}
-              >
-                <span>فروشگاه</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200",
-                    activeDropdown === "shop" && "rotate-180"
-                  )}
-                />
-              </button>
-
-              <button
-                type="button"
-                onMouseEnter={() => setActiveDropdown(null)}
-                onClick={() => {
-                  setActiveDropdown(null);
-                  useTryOnStore.getState().open();
-                }}
-                className="inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-foreground/85 hover:text-foreground transition-colors cursor-pointer"
-              >
-                <span>اتاق پرو</span>
-              </button>
-
-              <button
-                type="button"
-                onMouseEnter={() => setActiveDropdown("sale")}
-                onClick={() =>
-                  setActiveDropdown((prev) => (prev === "sale" ? null : "sale"))
-                }
-                className={cn(
-                  "inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors cursor-pointer",
-                  activeDropdown === "sale"
-                    ? "text-sale"
-                    : "text-sale/90 hover:text-sale"
-                )}
-              >
-                <span>تخفیف‌ها</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200",
-                    activeDropdown === "sale" && "rotate-180"
-                  )}
-                />
-              </button>
-            </nav>
-          </div>
-
-          {/* Center: Brand Wordmark */}
-          <Link
-            href="/"
-            className="text-base sm:text-xl font-extrabold tracking-[0.16em] sm:tracking-[0.2em] text-foreground select-none"
-          >
-            STORE
-          </Link>
-
-          {/* End (Left in RTL): Utility Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Search Button */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="جستجو"
-              className="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-full border border-border/70 bg-surface/60 text-xs text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5" />
-              <span>جستجو</span>
-              <kbd className="hidden md:inline-block rounded bg-surface-muted px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
-                Ctrl+K
-              </kbd>
-            </button>
-            <IconButton
-              label="جستجو"
-              variant="ghost"
-              size="sm"
-              className="sm:hidden"
-              onClick={() => setSearchOpen(true)}
-            >
-              <Search className="h-4 w-4" />
-            </IconButton>
-
-            {/* Theme Toggle */}
-            <IconButton
-              label={isDark ? "حالت روشن" : "حالت تاریک"}
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </IconButton>
-
-            {/* Account Menu */}
-            <div ref={accountRef} className="relative">
+            {/* Start (Right in RTL): Mobile Menu + Primary Nav */}
+            <div className="flex items-center gap-1 sm:gap-2 lg:gap-6">
               <IconButton
-                label="حساب کاربری"
+                label="باز کردن منو"
                 variant="ghost"
                 size="sm"
-                onClick={() => setAccountOpen((prev) => !prev)}
+                className="lg:hidden"
+                onClick={() => setMobileMenuOpen(true)}
               >
-                <User className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               </IconButton>
 
-              {accountOpen && (
-                <div className="absolute end-0 mt-2 w-48 rounded-lg border border-border bg-surface p-1.5 shadow-xl z-50">
-                  <Link
-                    href="/login"
-                    onClick={() => setAccountOpen(false)}
-                    className="block rounded-md px-3 py-2 text-xs font-medium text-foreground hover:bg-surface-muted transition-colors"
-                  >
-                    ورود به حساب
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setAccountOpen(false)}
-                    className="block rounded-md px-3 py-2 text-xs font-medium text-foreground hover:bg-surface-muted transition-colors"
-                  >
-                    ایجاد حساب کاربری
-                  </Link>
-                  <div className="my-1 border-t border-border" />
-                  <Link
-                    href="/account/wishlist"
-                    onClick={() => setAccountOpen(false)}
-                    className="flex items-center justify-between rounded-md px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-surface-muted transition-colors"
-                  >
-                    <span>علاقه‌مندی‌ها</span>
-                    <Heart className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              )}
+              <nav
+                aria-label="منوی اصلی"
+                className="hidden lg:flex items-center gap-6"
+              >
+                <Link
+                  href="/"
+                  className="text-xs font-semibold tracking-wide text-foreground/85 hover:text-foreground transition-colors"
+                >
+                  خانه
+                </Link>
+
+                <button
+                  type="button"
+                  onMouseEnter={() => setActiveDropdown("shop")}
+                  onClick={() =>
+                    setActiveDropdown((prev) =>
+                      prev === "shop" ? null : "shop",
+                    )
+                  }
+                  className={cn(
+                    "inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors cursor-pointer",
+                    activeDropdown === "shop"
+                      ? "text-accent"
+                      : "text-foreground/85 hover:text-foreground",
+                  )}
+                >
+                  <span>فروشگاه</span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-200",
+                      activeDropdown === "shop" && "rotate-180",
+                    )}
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onMouseEnter={() => setActiveDropdown(null)}
+                  onClick={() => {
+                    setActiveDropdown(null);
+                    useTryOnStore.getState().open();
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-foreground/85 hover:text-foreground transition-colors cursor-pointer"
+                >
+                  <span>اتاق پرو</span>
+                </button>
+
+                <button
+                  type="button"
+                  onMouseEnter={() => setActiveDropdown("sale")}
+                  onClick={() =>
+                    setActiveDropdown((prev) =>
+                      prev === "sale" ? null : "sale",
+                    )
+                  }
+                  className={cn(
+                    "inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors cursor-pointer",
+                    activeDropdown === "sale"
+                      ? "text-sale"
+                      : "text-sale/90 hover:text-sale",
+                  )}
+                >
+                  <span>تخفیف‌ها</span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-200",
+                      activeDropdown === "sale" && "rotate-180",
+                    )}
+                  />
+                </button>
+              </nav>
             </div>
 
-            {/* Bag Drawer Trigger */}
-            <div className="relative">
+            {/* Center: Brand Wordmark */}
+            <Link
+              href="/"
+              className="text-base sm:text-xl font-extrabold tracking-[0.16em] sm:tracking-[0.2em] text-foreground select-none"
+            >
+              STORE
+            </Link>
+
+            {/* End (Left in RTL): Utility Actions */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {/* Search Button */}
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="جستجو"
+                className="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-full border border-border/70 bg-surface/60 text-xs text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors cursor-pointer"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>جستجو</span>
+                <kbd className="hidden md:inline-block rounded bg-surface-muted px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground"></kbd>
+              </button>
               <IconButton
-                label="سبد خرید"
+                label="جستجو"
                 variant="ghost"
                 size="sm"
-                onClick={openBag}
+                className="sm:hidden"
+                onClick={() => setSearchOpen(true)}
               >
-                <ShoppingBag className="h-4 w-4" />
+                <Search className="h-4 w-4" />
               </IconButton>
-              <span className="pointer-events-none absolute -top-0.5 -end-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground tabular-nums">
-                {toPersianDigits(totalCount)}
-              </span>
+
+              {/* Theme Toggle */}
+              <IconButton
+                label={isDark ? "حالت روشن" : "حالت تاریک"}
+                variant="ghost"
+                size="sm"
+                onClick={toggleTheme}
+              >
+                {isDark ? (
+                  <Sun className="h-4 w-4" />
+                ) : (
+                  <Moon className="h-4 w-4" />
+                )}
+              </IconButton>
+
+              {/* Account Menu */}
+              <div ref={accountRef} className="relative">
+                <IconButton
+                  label="حساب کاربری"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setAccountOpen((prev) => !prev)}
+                >
+                  <User className="h-4 w-4" />
+                </IconButton>
+
+                {accountOpen && (
+                  <div className="absolute end-0 mt-2 w-48 rounded-lg border border-border bg-surface p-1.5 shadow-xl z-50">
+                    <Link
+                      href="/login"
+                      onClick={() => setAccountOpen(false)}
+                      className="block rounded-md px-3 py-2 text-xs font-medium text-foreground hover:bg-surface-muted transition-colors"
+                    >
+                      ورود به حساب
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setAccountOpen(false)}
+                      className="block rounded-md px-3 py-2 text-xs font-medium text-foreground hover:bg-surface-muted transition-colors"
+                    >
+                      ایجاد حساب کاربری
+                    </Link>
+                    <div className="my-1 border-t border-border" />
+                    <Link
+                      href="/account/wishlist"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center justify-between rounded-md px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-surface-muted transition-colors"
+                    >
+                      <span>علاقه‌مندی‌ها</span>
+                      <Heart className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Bag Drawer Trigger */}
+              <div className="relative">
+                <IconButton
+                  label="سبد خرید"
+                  variant="ghost"
+                  size="sm"
+                  onClick={openBag}
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                </IconButton>
+                <span className="pointer-events-none absolute -top-0.5 -end-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground tabular-nums">
+                  {toPersianDigits(totalCount)}
+                </span>
+              </div>
             </div>
-          </div>
           </div>
         </div>
 
@@ -410,11 +425,13 @@ export function Header() {
               <div
                 className={cn(
                   "flex flex-col justify-between rounded-xl border border-border bg-surface-muted p-5",
-                  activeDropdown === "shop" ? "col-span-3" : "col-span-6"
+                  activeDropdown === "shop" ? "col-span-3" : "col-span-6",
                 )}
               >
                 <div>
-                  <Badge variant={activeDropdown === "sale" ? "sale" : "accent"}>
+                  <Badge
+                    variant={activeDropdown === "sale" ? "sale" : "accent"}
+                  >
                     {activeDropdown === "sale" ? "حراج فصلی" : "کالکشن ۱۴۰۵"}
                   </Badge>
                   <p className="mt-3 text-base font-bold text-foreground">
@@ -429,7 +446,11 @@ export function Header() {
                   </p>
                 </div>
                 <Link
-                  href={activeDropdown === "sale" ? "/shop?sale=true" : "/shop?sort=newest"}
+                  href={
+                    activeDropdown === "sale"
+                      ? "/shop?sale=true"
+                      : "/shop?sort=newest"
+                  }
                   onClick={() => setActiveDropdown(null)}
                   className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-accent transition-colors"
                 >
@@ -459,8 +480,12 @@ export function Header() {
           />
 
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>{searchQuery.trim() ? "نتایج جستجو" : "تازه‌ترین محصولات"}</span>
-            <span className="tabular-nums">{toPersianDigits(filteredSuggestions.length)} مورد</span>
+            <span>
+              {searchQuery.trim() ? "نتایج جستجو" : "تازه‌ترین محصولات"}
+            </span>
+            <span className="tabular-nums">
+              {toPersianDigits(filteredSuggestions.length)} مورد
+            </span>
           </div>
 
           {filteredSuggestions.length === 0 ? (
@@ -486,8 +511,12 @@ export function Header() {
                         className="h-11 w-9 rounded object-cover bg-surface-muted shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-foreground truncate">{item.title}</p>
-                        <p className="text-xs text-muted-foreground">{item.categoryName}</p>
+                        <p className="text-sm font-medium text-foreground truncate">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {item.categoryName}
+                        </p>
                       </div>
                     </div>
                     <span className="text-xs font-semibold text-foreground tabular-nums shrink-0">
@@ -650,7 +679,9 @@ export function Header() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold text-muted-foreground">راهنما</span>
+            <span className="text-xs font-bold text-muted-foreground">
+              راهنما
+            </span>
             {EXPLORE_LINKS.map((link) => (
               <Link
                 key={link.href}

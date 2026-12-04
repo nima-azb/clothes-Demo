@@ -19,7 +19,7 @@ import { useWishlistStore } from "@/store/useWishlistStore";
 
 /**
  * 9. Best Sellers Carousel ("پرفروش‌ترین‌های استور")
- * Uses a distinct editorial card style with rank badge & bottom overlay actions.
+ * Warm stone-banded carousel with frosted-glass quick actions.
  */
 export function BestSellersSection() {
   const addItem = useCartStore((s) => s.addItem);
@@ -66,11 +66,18 @@ export function BestSellersSection() {
   }, [isPaused, scrollStep]);
 
   return (
-    <section className="py-14 sm:py-20">
+    <section className="bg-surface-muted/45 border-y border-border/60 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
-          <div>
-            <Heading as="h2" size="xl" className="mt-1.5">
+          <div className="border-s-2 border-accent ps-4">
+            <span className="block text-[11px] font-semibold tracking-wide text-accent">
+              انتخاب مشتریان
+            </span>
+            <Heading
+              as="h2"
+              size="xl"
+              className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight"
+            >
               پرفروش‌ترین‌ها
             </Heading>
           </div>
@@ -78,7 +85,7 @@ export function BestSellersSection() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/shop?sort=popular"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-accent transition-colors ms-2"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground hover:text-accent transition-colors ms-1"
             >
               <span>مشاهده همه</span>
               <ArrowLeft className="h-4 w-4" />
@@ -90,14 +97,14 @@ export function BestSellersSection() {
           ref={trackRef}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {bestSellers.map((product) => {
             const isWishlisted = wishlistIds.includes(product.id);
             return (
               <article
                 key={product.id}
-                className="group snap-start shrink-0 w-[75%] sm:w-[46%] md:w-[31%] lg:w-[24%] rounded-2xl bg-surface border border-border overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
+                className="group snap-start shrink-0 w-[75%] sm:w-[46%] md:w-[31%] lg:w-[24%] rounded-2xl bg-surface border border-border/80 overflow-hidden shadow-[0_4px_16px_rgba(20,20,19,0.04)] dark:shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:shadow-[0_14px_30px_rgba(20,20,19,0.09)]"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-muted">
                   <Link
@@ -108,7 +115,8 @@ export function BestSellersSection() {
                     <img
                       src={product.imageSrc}
                       alt={product.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </Link>
 
@@ -120,7 +128,7 @@ export function BestSellersSection() {
                         : "افزودن به علاقه‌مندی‌ها"
                     }
                     onClick={() => toggleWishlist(product.id)}
-                    className="absolute top-3 end-3 flex h-8 w-8 items-center justify-center rounded-full bg-surface/90 text-foreground border border-border/70 transition-colors hover:bg-surface"
+                    className="absolute top-3 end-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-foreground border border-border/70 transition-all hover:bg-surface active:scale-95 cursor-pointer"
                   >
                     <Heart
                       className={
@@ -141,7 +149,7 @@ export function BestSellersSection() {
                     <button
                       type="button"
                       onClick={() => addItem(product)}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-all hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
                       aria-label="افزودن به سبد خرید"
                     >
                       <ShoppingBag className="h-4 w-4" />

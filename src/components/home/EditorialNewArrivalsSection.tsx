@@ -36,11 +36,18 @@ export function EditorialNewArrivalsSection() {
               className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
             />
             <div className="relative z-10 text-white">
-              <span className="text-xs font-medium text-white/80">
-                کالکشن جدید
-              </span>
-              <Heading as="h2" size="xl" className="mt-1.5 text-white">
-                استایل بهاره ۱۴۰۵
+              <div className="flex items-center gap-2.5">
+                <span className="h-px w-6 bg-accent" aria-hidden="true" />
+                <span className="text-xs font-semibold tracking-wide text-white/85">
+                  کالکشن جدید
+                </span>
+              </div>
+              <Heading
+                as="h2"
+                size="xl"
+                className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-white"
+              >
+                تازه‌های بهار ۱۴۰۵
               </Heading>
               <p className="mt-2 text-xs sm:text-sm text-white/80 leading-relaxed max-w-sm">
                 انتخابی از پارچه‌های طبیعی و برش‌های مدرن برای روزهای پیش رو.
