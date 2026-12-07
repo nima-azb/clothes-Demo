@@ -29,7 +29,7 @@ export function SpecialSalesSection() {
               <span className="inline-block text-[11px] font-semibold tracking-wide text-white/80 dark:text-accent">
                 پیشنهاد محدود
               </span>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-snug">
+              <h2 className="text-[20px] font-black tracking-tight leading-snug">
                 حراج منتخب فصل
               </h2>
               <div

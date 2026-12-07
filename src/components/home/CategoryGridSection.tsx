@@ -18,7 +18,7 @@ export function CategoryGridSection() {
         <Heading
           as="h2"
           size="xl"
-          className="text-2xl sm:text-3xl font-extrabold tracking-tight shrink-0"
+          className="text-[20px] font-extrabold tracking-tight shrink-0"
         >
           دسته‌بندی‌ها
         </Heading>

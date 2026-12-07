@@ -55,7 +55,8 @@
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
 
-  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-meem), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-meem), system-ui, -apple-system, sans-serif;
 }
 
 html {

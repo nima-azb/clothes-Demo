@@ -45,7 +45,7 @@ export function EditorialNewArrivalsSection() {
               <Heading
                 as="h2"
                 size="xl"
-                className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-white"
+                className="mt-2.5 text-[20px] font-extrabold tracking-tight text-white"
               >
                 تازه‌های بهار ۱۴۰۵
               </Heading>

@@ -16,7 +16,7 @@ export function OfferBannerSection() {
               پیشنهاد ویژه فصلی
             </span>
           </div>
-          <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          <h2 className="mt-2.5 text-[20px] font-extrabold tracking-tight leading-tight">
             تا ۵۰٪ تخفیف روی اقلام پایانی فصل
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-primary-foreground/75 leading-relaxed">

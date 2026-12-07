@@ -2,17 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Heart,
-  ShoppingBag,
-} from "lucide-react";
-import {
-  Badge,
-  Heading,
-  RatingBadge,
-  formatToman,
-} from "@/design-system";
+import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
+import { Badge, Heading, RatingBadge, formatToman } from "@/design-system";
 import { PRODUCTS } from "@/data/catalog";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
@@ -70,13 +61,10 @@ export function BestSellersSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
           <div className="border-s-2 border-accent ps-4">
-            <span className="block text-[11px] font-semibold tracking-wide text-accent">
-              انتخاب مشتریان
-            </span>
             <Heading
               as="h2"
               size="xl"
-              className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight"
+              className="mt-1 text-[20px] font-extrabold tracking-tight"
             >
               پرفروش‌ترین‌ها
             </Heading>

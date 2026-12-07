@@ -65,7 +65,7 @@ export function NewDropsSection() {
           <Heading
             as="h2"
             size="xl"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight"
+            className="text-[20px] font-extrabold tracking-tight"
           >
             ویترین جدید
           </Heading>

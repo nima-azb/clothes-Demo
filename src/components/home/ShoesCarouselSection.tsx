@@ -26,7 +26,7 @@ export function ShoesCarouselSection() {
         {/* Header Bar */}
         <div className="flex items-center justify-between border-b border-border/80 bg-surface-muted/45 px-5 pt-4">
           <div className="flex items-baseline gap-3 border-b-2 border-accent pb-3">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+            <h2 className="text-[20px] font-extrabold tracking-tight text-foreground">
               کفش و بوت
             </h2>
           </div>

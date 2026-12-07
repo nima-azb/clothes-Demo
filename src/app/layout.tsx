@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
-import "@fontsource/vazirmatn/300.css";
-import "@fontsource/vazirmatn/400.css";
-import "@fontsource/vazirmatn/500.css";
-import "@fontsource/vazirmatn/600.css";
-import "@fontsource/vazirmatn/700.css";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const meem = localFont({
+  src: [
+    { path: "./fonts/meem/Meem-thin.ttf", weight: "100", style: "normal" },
+    { path: "./fonts/meem/Meem-ExtraLight.ttf", weight: "200", style: "normal" },
+    { path: "./fonts/meem/Meem-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/meem/Meem-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/meem/Meem-Medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/meem/Meem-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/meem/Meem-Bold.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/meem/Meem-ExtraBold.ttf", weight: "800", style: "normal" },
+    { path: "./fonts/meem/Meem-Black.ttf", weight: "900", style: "normal" },
+  ],
+  variable: "--font-meem",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "استور | فروشگاه مد و پوشاک لوکس",
@@ -33,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fa"
       dir="rtl"
       suppressHydrationWarning
-      className="h-full antialiased"
+      className={`${meem.variable} ${meem.className} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
