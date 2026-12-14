@@ -1,4 +1,47 @@
-import type { Category, CustomerReview, Product } from "@/types/store";
+import type {
+  Category,
+  CustomerReview,
+  Product,
+  ProductSizeGuideRow,
+} from "@/types/store";
+
+const TOP_SIZE_GUIDE: ProductSizeGuideRow[] = [
+  { size: "S", chest: "۹۶–۱۰۰ سانتی‌متر", length: "۶۹ سانتی‌متر" },
+  { size: "M", chest: "۱۰۱–۱۰۵ سانتی‌متر", length: "۷۱ سانتی‌متر" },
+  { size: "L", chest: "۱۰۶–۱۱۱ سانتی‌متر", length: "۷۳ سانتی‌متر" },
+  { size: "XL", chest: "۱۱۲–۱۱۸ سانتی‌متر", length: "۷۵ سانتی‌متر" },
+];
+
+const WOMEN_TOP_SIZE_GUIDE: ProductSizeGuideRow[] = [
+  { size: "XS", chest: "۸۲–۸۶ سانتی‌متر", length: "۶۲ سانتی‌متر" },
+  { size: "S", chest: "۸۷–۹۱ سانتی‌متر", length: "۶۴ سانتی‌متر" },
+  { size: "M", chest: "۹۲–۹۶ سانتی‌متر", length: "۶۶ سانتی‌متر" },
+  { size: "L", chest: "۹۷–۱۰۲ سانتی‌متر", length: "۶۸ سانتی‌متر" },
+];
+
+const TROUSER_SIZE_GUIDE: ProductSizeGuideRow[] = [
+  { size: "۳۰", waist: "۷۶–۷۸ سانتی‌متر", length: "۱۰۲ سانتی‌متر" },
+  { size: "۳۱", waist: "۷۹–۸۱ سانتی‌متر", length: "۱۰۳ سانتی‌متر" },
+  { size: "۳۲", waist: "۸۲–۸۴ سانتی‌متر", length: "۱۰۴ سانتی‌متر" },
+  { size: "۳۳", waist: "۸۵–۸۷ سانتی‌متر", length: "۱۰۵ سانتی‌متر" },
+  { size: "۳۴", waist: "۸۸–۹۱ سانتی‌متر", length: "۱۰۶ سانتی‌متر" },
+];
+
+const WOMEN_TROUSER_SIZE_GUIDE: ProductSizeGuideRow[] = [
+  { size: "۳۶", waist: "۶۶–۶۹ سانتی‌متر", length: "۱۰۴ سانتی‌متر" },
+  { size: "۳۸", waist: "۷۰–۷۳ سانتی‌متر", length: "۱۰۵ سانتی‌متر" },
+  { size: "۴۰", waist: "۷۴–۷۸ سانتی‌متر", length: "۱۰۶ سانتی‌متر" },
+  { size: "۴۲", waist: "۷۹–۸۳ سانتی‌متر", length: "۱۰۷ سانتی‌متر" },
+];
+
+const SHOE_SIZE_GUIDE: ProductSizeGuideRow[] = [
+  { size: "۳۹", footLength: "۲۴.۸ سانتی‌متر" },
+  { size: "۴۰", footLength: "۲۵.۵ سانتی‌متر" },
+  { size: "۴۱", footLength: "۲۶.۲ سانتی‌متر" },
+  { size: "۴۲", footLength: "۲۶.۹ سانتی‌متر" },
+  { size: "۴۳", footLength: "۲۷.۶ سانتی‌متر" },
+  { size: "۴۴", footLength: "۲۸.۳ سانتی‌متر" },
+];
 
 export const FREE_SHIPPING_THRESHOLD = 2_500_000;
 
@@ -45,6 +88,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-trench",
     slug: "camel-wool-trench-coat",
+    sku: "ST-OUT-101",
     title: "ترنچ‌کت پشمی شترمرغی",
     categorySlug: "jackets-outerwear",
     categoryName: "کت و پالتو",
@@ -53,8 +97,28 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 34,
     imageSrc: "/images/products/trench-coat.jpg",
+    gallery: [
+      "/images/products/trench-coat.jpg",
+      "/images/products/trench-coat-detail.jpg",
+      "/images/products/trench-coat-back.jpg",
+    ],
     description:
       "دوخته‌شده از پشم طبیعی لطیف با یقه کلاسیک، کمربند هم‌رنگ و آستر تنفس‌پذیر. مناسب استایل‌های روزمره و رسمی.",
+    material: "۸۰٪ پشم مرینوس طبیعی، ۲۰٪ پلی‌آمید مقاوم — آستر ویسکوز ابریشمی",
+    fit: "برش کلاسیک (Regular Fit) — مناسب لایه‌پوشی روی بافت و پیراهن",
+    highlights: [
+      "کمربند قابل تنظیم با سگک مات",
+      "جیب‌های مورب عمیق با آستر گرم",
+      "دکمه‌های شاخ طبیعی مقاوم در برابر سایش",
+      "دوخت دست‌دوز روی یقه و سرشانه",
+    ],
+    careInstructions: [
+      "فقط خشکشویی تخصصی با حلال ملایم",
+      "از شست‌وشوی ماشینی و خشک‌کن خودداری شود",
+      "اتوکشی با بخار ملایم از پشت یا با پارچه محافظ",
+    ],
+    deliveryNote: "ارسال رایگان اکسپرس ۲۴ تا ۴۸ ساعته در بسته‌بندی اختصاصی کاور کت",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     isBestSeller: true,
@@ -69,6 +133,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-leather",
     slug: "espresso-leather-biker-jacket",
+    sku: "ST-LTH-102",
     title: "کت چرم قهوه‌ای تیره",
     categorySlug: "leather-collection",
     categoryName: "کالکشن چرم",
@@ -77,8 +142,26 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 27,
     imageSrc: "/images/products/leather-jacket.jpg",
+    gallery: [
+      "/images/products/leather-jacket.jpg",
+      "/images/products/leather-jacket-detail.jpg",
+    ],
     description:
       "چرم طبیعی دانه کامل با یراق‌آلات فلزی مات و برش مدرن. طراحی‌شده برای ماندگاری طولانی و استایل متمایز.",
+    material: "۱۰۰٪ چرم طبیعی گاوی دانه کامل (Full-Grain) با آستر کتان-ساتن",
+    fit: "برش ساختاریافته مدرن (Tailored Fit)",
+    highlights: [
+      "زیپ‌های فلزی سنگین YKK با رنگ دودی مات",
+      "جیب داخلی مخفی برای موبایل و کیف پول",
+      "چرم دباغی گیاهی با بافت نرم و طبیعی",
+    ],
+    careInstructions: [
+      "تمیزکاری با دستمال مرطوب نرم و واکس مخصوص چرم طبیعی",
+      "دور از نور مستقیم خورشید و حرارت مستقیم نگهداری شود",
+      "روی چوب‌لباسی پهن آویزان شود",
+    ],
+    deliveryNote: "ارسال رایگان همراه با کاور پارچه‌ای تنفس‌پذیر و ضمانت اصالت چرم",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     isBestSeller: true,
@@ -93,6 +176,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-linen",
     slug: "beige-linen-shirt",
+    sku: "ST-SHR-103",
     title: "پیراهن لینن کلاسیک بژ",
     categorySlug: "shirts",
     categoryName: "پیراهن و شومیز",
@@ -100,8 +184,26 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 41,
     imageSrc: "/images/products/linen-shirt.jpg",
+    gallery: [
+      "/images/products/linen-shirt.jpg",
+      "/images/products/linen-shirt-detail.jpg",
+    ],
     description:
       "بافته‌شده از الیاف لینن خالص و خنک با دکمه‌های صدفی طبیعی. انتخابی ایده‌آل برای استایل بهاره و تابستانه.",
+    material: "۱۰۰٪ لینن خالص اروپایی با شست‌وشوی آنزیمی نرم‌کننده",
+    fit: "فیت آزاد راحت (Relaxed Classic Fit)",
+    highlights: [
+      "دکمه‌های صدفی طبیعی دست‌دوز",
+      "تنفس‌پذیری بالا و خنک در هوای گرم",
+      "یقه کلاسیک با ایستایی تمیز",
+    ],
+    careInstructions: [
+      "شست‌وشو با آب سرد (حداکثر ۳۰ درجه) در دور ملایم",
+      "خشک‌کردن در سایه روی چوب‌لباسی",
+      "اتوکشی در حالت نیمه‌مرطوب",
+    ],
+    deliveryNote: "ارسال ۲۴ تا ۴۸ ساعته با امکان تعویض سایز رایگان تا ۷ روز",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isBestSeller: true,
     isFeatured: true,
@@ -115,6 +217,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-boots",
     slug: "tan-suede-chelsea-boots",
+    sku: "ST-SHO-104",
     title: "نیم‌بوت چلسی جیر عسلی",
     categorySlug: "shoes-sneakers",
     categoryName: "کفش و بوت",
@@ -123,8 +226,26 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 19,
     imageSrc: "/images/products/chelsea-boots.jpg",
+    gallery: [
+      "/images/products/chelsea-boots.jpg",
+      "/images/products/chelsea-boots-detail.jpg",
+    ],
     description:
       "جیر ایتالیایی ضدآب با زیره چرمی دست‌دوز و کش جانبی منعطف برای راحتی در استفاده روزانه.",
+    material: "رویه جیر طبیعی ضدآب ایتالیایی، آستر چرم گوسفندی و زیره ترکیبی چرم-لاستیک",
+    fit: "قالب استاندارد — در صورت قرار گرفتن بین دو سایز، سایز بزرگ‌تر را انتخاب کنید",
+    highlights: [
+      "ساختار دوخت بلیک (Blake Stitch) با دوام بالا",
+      "کش جانبی با تراکم بالا و حلقه پشتی",
+      "کفی طبی با جذب ضربه در طول روز",
+    ],
+    careInstructions: [
+      "برس‌کشی منظم با برس مخصوص جیر",
+      "استفاده از اسپری محافظ ضدآب پیش از اولین استفاده",
+      "نگهداری با قالب چوبی کفش",
+    ],
+    deliveryNote: "ارسال رایگان همراه با کیسه پارچه‌ای محافظ و پاشنه‌کش",
+    sizeGuide: SHOE_SIZE_GUIDE,
     isSale: true,
     isBestSeller: true,
     isFeatured: true,
@@ -138,6 +259,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-sweater",
     slug: "chocolate-cable-knit-sweater",
+    sku: "ST-KNT-105",
     title: "بافت پیچ قهوه‌ای شکلاتی",
     categorySlug: "hoodies-sweatshirts",
     categoryName: "هودی و بافت",
@@ -145,8 +267,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 22,
     imageSrc: "/images/products/brown-sweater.jpg",
+    gallery: [
+      "/images/products/brown-sweater.jpg",
+      "/images/products/brown-sweater-detail.jpg",
+    ],
     description:
       "بافت لطیف از ترکیب پشم مرینوس و پنبه ارگانیک با یقه گرد کشباف. گرم، سبک و مناسب لایه‌پوشی.",
+    material: "۶۰٪ پشم مرینوس فوق‌لطیف، ۴۰٪ پنبه ارگانیک شانه‌شده",
+    fit: "فیت استاندارد کلاسیک (Regular Fit)",
+    highlights: [
+      "الگوی بافت پیچ سه‌بعدی کلاسیک",
+      "سرآستین و کمر کشباف با حفظ فرم",
+      "بدون ایجاد حساسیت یا خارش روی پوست",
+    ],
+    careInstructions: [
+      "شست‌وشوی دستی با آب سرد و شوینده مخصوص پشم",
+      "خشک‌کردن به‌صورت افقی روی حوله (آویزان نشود)",
+    ],
+    deliveryNote: "ارسال سریع ۲۴ تا ۴۸ ساعته با بسته‌بندی هدیه",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isBestSeller: true,
     stock: 11,
@@ -159,6 +298,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-hoodie",
     slug: "forest-green-zip-hoodie",
+    sku: "ST-KNT-106",
     title: "هودی زیپ‌دار سبز جنگلی",
     categorySlug: "hoodies-sweatshirts",
     categoryName: "هودی و بافت",
@@ -167,8 +307,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 52,
     imageSrc: "/images/products/green-hoodie.jpg",
+    gallery: [
+      "/images/products/green-hoodie.jpg",
+      "/images/products/green-hoodie-detail.jpg",
+    ],
     description:
       "پنبه سنگین ۴۲۰ گرمی با زیپ فلزی روان و کلاه دولایه. ایستایی عالی و لطافت ماندگار پس از شستشو.",
+    material: "۱۰۰٪ پنبه ارگانیک سنگین ۴۲۰ گرم بر مترمربع (French Terry)",
+    fit: "فیت باکسی مدرن (Relaxed Boxy Fit)",
+    highlights: [
+      "کلاه دولایه بدون بند با ایستایی ساختاریافته",
+      "زیپ فلزی دوسویه با سرزیپ حکاکی‌شده",
+      "پیش‌شست‌وشو شده برای جلوگیری از آبرفت",
+    ],
+    careInstructions: [
+      "شست‌وشو با آب سرد و پشت‌ورو در ماشین لباسشویی",
+      "خشک‌کردن در دمای پایین یا هوای آزاد",
+    ],
+    deliveryNote: "ارسال رایگان برای خریدهای بالای ۲.۵ میلیون تومان",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     isBestSeller: true,
@@ -182,6 +339,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-parka",
     slug: "ochre-mustard-hooded-parka",
+    sku: "ST-OUT-107",
     title: "پارکا کلاه‌دار خردلی",
     categorySlug: "seasonal-edit",
     categoryName: "منتخب فصل",
@@ -190,8 +348,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 16,
     imageSrc: "/images/products/mustard-parka.jpg",
+    gallery: [
+      "/images/products/mustard-parka.jpg",
+      "/images/products/mustard-parka-detail.jpg",
+    ],
     description:
       "کت پارکا ضدباد با جیب‌های کاربردی، کلاه قابل تنظیم و آستر گرم برای روزهای خنک و بارانی.",
+    material: "رویه کتان-نایلون ضدآب و ضدباد با آستر عایق سبک",
+    fit: "فیت آزاد مناسب لایه‌پوشی زمستانی",
+    highlights: [
+      "۴ جیب کاربردی جلو با دکمه‌های مخفی",
+      "بند تنظیم کمر و کلاه برای محافظت در برابر باد",
+      "درزهای تقویت‌شده و مقاوم در برابر بارش ملایم",
+    ],
+    careInstructions: [
+      "شست‌وشو با آب سرد در دور ملایم",
+      "از نرم‌کننده استفاده نشود تا خاصیت ضدآب حفظ شود",
+    ],
+    deliveryNote: "ارسال رایگان اکسپرس سراسر کشور",
+    sizeGuide: TOP_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     isBestSeller: true,
@@ -202,6 +377,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-editorial-set",
     slug: "camel-tailored-overcoat",
+    sku: "ST-OUT-108",
     title: "اورکت دوخت‌دار کلاسیک",
     categorySlug: "jackets-outerwear",
     categoryName: "کت و پالتو",
@@ -209,8 +385,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 31,
     imageSrc: "/images/products/editorial-camel.jpg",
+    gallery: [
+      "/images/products/editorial-camel.jpg",
+      "/images/products/editorial-camel-detail.jpg",
+    ],
     description:
       "پالتو یقه انگلیسی با برش معماری و سرشانه‌های ساختاریافته. قطعه‌ای کلیدی برای کمد مینیمال.",
+    material: "۹۰٪ پشم خالص ویرجین، ۱۰٪ کشمیر لطیف — آستر تمام کوپرو",
+    fit: "برش دوخت‌دار کشیده (Tailored Longline Fit)",
+    highlights: [
+      "یقه انگلیسی کلاسیک با دوخت تمیز",
+      "چاک پشت برای راحتی در گام برداشتن",
+      "دو جیب فیلتو داخلی با دکمه",
+    ],
+    careInstructions: [
+      "فقط خشکشویی تخصصی",
+      "برس‌کشی ملایم با برس لباس پس از استفاده",
+    ],
+    deliveryNote: "ارسال رایگان VIP همراه با کاور محافظ پالتو",
+    sizeGuide: TOP_SIZE_GUIDE,
     isBestSeller: true,
     isFeatured: true,
     stock: 8,
@@ -220,6 +413,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-jeans",
     slug: "raw-straight-selvedge-jean",
+    sku: "ST-BTM-109",
     title: "جین راسته خام سرمه‌ای تیره",
     categorySlug: "seasonal-edit",
     categoryName: "شلوار و جین",
@@ -227,8 +421,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 29,
     imageSrc: "/images/products/raw-jeans.jpg",
+    gallery: [
+      "/images/products/raw-jeans.jpg",
+      "/images/products/raw-jeans-detail.jpg",
+    ],
     description:
       "جین راسته سلویج با کتان ۱۳.۵ اونس ژاپنی و دوخت کلاسیک. فرم خوش‌ایست برای ست کردن با کت، بافت و بوت.",
+    material: "۱۰۰٪ دنیم سلویج خام ۱۳.۵ اونس بافت سنتی",
+    fit: "راسته کلاسیک (Straight Fit) با فاق متوسط",
+    highlights: [
+      "لبه سلویج قرمز-سفید اصیل",
+      "پرچ‌ها و دکمه‌های مسی مات",
+      "شخصی‌سازی تدریجی فرم پارچه با استفاده مداوم",
+    ],
+    careInstructions: [
+      "شست‌وشو به‌ندرت، با آب سرد و به‌صورت پشت‌ورو",
+      "از سفیدکننده و خشک‌کن حرارتی استفاده نشود",
+    ],
+    deliveryNote: "ارسال رایگان اکسپرس + ۷ روز ضمانت تعویض سایز",
+    sizeGuide: TROUSER_SIZE_GUIDE,
     isNew: true,
     isFeatured: true,
     stock: 14,
@@ -238,6 +449,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-trousers",
     slug: "charcoal-tailored-wool-trousers",
+    sku: "ST-BTM-110",
     title: "شلوار پشمی راسته ذغالی",
     categorySlug: "seasonal-edit",
     categoryName: "شلوار و جین",
@@ -245,8 +457,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 18,
     imageSrc: "/images/products/charcoal-trousers.jpg",
+    gallery: [
+      "/images/products/charcoal-trousers.jpg",
+      "/images/products/charcoal-trousers-detail.jpg",
+    ],
     description:
       "شلوار دوخت‌دار از پشم و ویسکوز تنفس‌پذیر با پیلی ظریف و خط اتوی ماندگار؛ ایده‌آل برای استایل نیمه‌رسمی و رسمی.",
+    material: "۷۰٪ پشم شانه شده، ۲۸٪ ویسکوز، ۲٪ الاستین برای راحتی حرکت",
+    fit: "راسته دوخت‌دار با پیلی تک در جلو",
+    highlights: [
+      "کمر تنظیم‌پذیر با دکمه داخلی مخفی",
+      "نیمه‌آستر تا زانو برای ریزش زیبای پارچه",
+      "مقاوم در برابر چروک شدن در طول روز",
+    ],
+    careInstructions: [
+      "خشکشویی تخصصی پیشنهاد می‌شود",
+      "اتوکشی با بخار ملایم و پارچه محافظ",
+    ],
+    deliveryNote: "ارسال رایگان اکسپرس + امکان تنظیم قد رایگان در تهران",
+    sizeGuide: TROUSER_SIZE_GUIDE,
     isNew: true,
     stock: 10,
     colors: [{ value: "charcoal", label: "ذغالی", hex: "#36383a" }],
@@ -255,6 +484,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-black-boots",
     slug: "black-leather-side-zip-boot",
+    sku: "ST-SHO-111",
     title: "نیم‌بوت چرمی زیپ‌دار مشکی",
     categorySlug: "shoes-sneakers",
     categoryName: "کفش و بوت",
@@ -263,8 +493,25 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 24,
     imageSrc: "/images/products/black-boots.jpg",
+    gallery: [
+      "/images/products/black-boots.jpg",
+      "/images/products/black-boots-detail.jpg",
+    ],
     description:
       "چرم طبیعی دانه کامل با زیپ فلزی جانبی و زیره مقاوم؛ طراحی مینیمال برای تکمیل استایل‌های پاییزی و زمستانی.",
+    material: "۱۰۰٪ چرم گاوی براق مات، آستر تمام چرم و زیره آج‌دار سبک",
+    fit: "قالب استاندارد اروپایی",
+    highlights: [
+      "زیپ جانبی YKK Excella برای پوشیدن سریع",
+      "زیره مقاوم در برابر لغزش روی سطوح خیس",
+      "دوخت دور دوزی شده با استحکام بالا",
+    ],
+    careInstructions: [
+      "واکس‌زنی با کرم بی‌رنگ یا مشکی چرم طبیعی",
+      "خشک‌کردن طبیعی در دمای اتاق پس از رطوبت",
+    ],
+    deliveryNote: "ارسال رایگان همراه با کیسه پارچه‌ای نگهداری",
+    sizeGuide: SHOE_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     stock: 7,
@@ -274,6 +521,7 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-women-trench",
     slug: "women-camel-wool-trench",
+    sku: "ST-WMN-112",
     title: "پالتو بارانی پشمی زنانه شترمرغی",
     categorySlug: "jackets-outerwear",
     categoryName: "کت و پالتو",
@@ -281,9 +529,26 @@ export const PRODUCTS: Product[] = [
     compareAtPrice: 6_900_000,
     rating: 4.9,
     reviewCount: 28,
-    imageSrc: "/images/products/trench-coat.jpg",
+    imageSrc: "/images/products/women-trench-coat.jpg",
+    gallery: [
+      "/images/products/women-trench-coat.jpg",
+      "/images/products/trench-coat-detail.jpg",
+    ],
     description:
       "پالتو بارانی زنانه با برش کمرخور، یقه کلاسیک و پارچه پشمی لطیف؛ مناسب استایل‌های پاییزی و زمستانی.",
+    material: "۸۵٪ پشم مرینوس، ۱۵٪ کشمیر — آستر ابریشم مصنوعی نرم",
+    fit: "برش زنانه ظریف با کمربند قابل تنظیم",
+    highlights: [
+      "یقه کلاسیک با قابلیت بستن کامل در هوای سرد",
+      "کمربند بلند هم‌جنس برای فرم‌دهی به کمر",
+      "جیب‌های مخفی مورب",
+    ],
+    careInstructions: [
+      "فقط خشکشویی تخصصی",
+      "نگهداری در کاور پارچه‌ای دور از رطوبت",
+    ],
+    deliveryNote: "ارسال رایگان VIP با بسته‌بندی اختصاصی",
+    sizeGuide: WOMEN_TOP_SIZE_GUIDE,
     isNew: true,
     isSale: true,
     isFeatured: true,
@@ -294,15 +559,33 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-women-knit",
     slug: "women-cream-cable-turtleneck",
+    sku: "ST-WMN-113",
     title: "بافت یقه اسکی زنانه شیری",
     categorySlug: "hoodies-sweatshirts",
     categoryName: "هودی و بافت",
     price: 2_350_000,
     rating: 4.8,
     reviewCount: 35,
-    imageSrc: "/images/products/linen-shirt.jpg",
+    imageSrc: "/images/products/women-cream-turtleneck.jpg",
+    gallery: [
+      "/images/products/women-cream-turtleneck.jpg",
+      "/images/products/brown-sweater-detail.jpg",
+    ],
     description:
       "بافت یقه اسکی لطیف با طرح گیس‌بافت کلاسیک و الیاف گرم و تنفس‌پذیر برای لایه‌پوشی روزمره.",
+    material: "۵۵٪ پشم مرینوس، ۴۵٪ پنبه ارگانیک فوق‌نرم",
+    fit: "فیت نیمه‌آزاد راحت",
+    highlights: [
+      "یقه اسکی کشباف بدون ایجاد فشار روی گردن",
+      "طرح گیس‌بافت برجسته و ظریف",
+      "لطافت بالا مناسب پوست‌های حساس",
+    ],
+    careInstructions: [
+      "شست‌وشوی دستی با آب سرد و شامپو بافت",
+      "خشک‌کردن افقی بدون چنگ زدن",
+    ],
+    deliveryNote: "ارسال ۲۴ تا ۴۸ ساعته به سراسر کشور",
+    sizeGuide: WOMEN_TOP_SIZE_GUIDE,
     isNew: true,
     stock: 12,
     colors: [{ value: "cream", label: "شیری", hex: "#f3efe6" }],
@@ -311,15 +594,33 @@ export const PRODUCTS: Product[] = [
   {
     id: "p-women-trousers",
     slug: "women-charcoal-wide-wool-trousers",
+    sku: "ST-WMN-114",
     title: "شلوار واید پشمی زنانه ذغالی",
     categorySlug: "seasonal-edit",
     categoryName: "شلوار و جین",
     price: 3_290_000,
     rating: 4.7,
     reviewCount: 21,
-    imageSrc: "/images/products/charcoal-trousers.jpg",
+    imageSrc: "/images/products/women-wide-trousers.jpg",
+    gallery: [
+      "/images/products/women-wide-trousers.jpg",
+      "/images/products/charcoal-trousers-detail.jpg",
+    ],
     description:
       "شلوار فاق‌بلند با پاچه آزاد (واید) از پشم و ویسکوز مرغوب؛ ایستایی کشیده و شیک روی بوت و کفش پاشنه‌دار.",
+    material: "۶۸٪ پشم شانه شده، ۳۰٪ ویسکوز، ۲٪ الاستین",
+    fit: "فاق بلند و پاچه واید (High-Rise Wide Leg)",
+    highlights: [
+      "پیلی دوتایی جلو برای کشیده‌تر نشان دادن قد",
+      "کمر پهن ساختاریافته با زیپ مخفی",
+      "ریزش روان و بدون چروک پارچه",
+    ],
+    careInstructions: [
+      "خشکشویی تخصصی یا شست‌وشو با برنامه پشم و آب سرد",
+      "اتوکشی با بخار ملایم",
+    ],
+    deliveryNote: "ارسال رایگان اکسپرس + ۷ روز ضمانت تعویض سایز",
+    sizeGuide: WOMEN_TROUSER_SIZE_GUIDE,
     isNew: true,
     stock: 11,
     colors: [{ value: "charcoal", label: "ذغالی", hex: "#36383a" }],

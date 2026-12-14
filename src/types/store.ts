@@ -4,9 +4,18 @@ export interface ProductColor {
   hex: string;
 }
 
+export interface ProductSizeGuideRow {
+  size: string;
+  chest?: string;
+  waist?: string;
+  length?: string;
+  footLength?: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
+  sku: string;
   title: string;
   categorySlug: string;
   categoryName: string;
@@ -15,7 +24,14 @@ export interface Product {
   rating: number;
   reviewCount: number;
   imageSrc: string;
+  gallery: string[];
   description: string;
+  material: string;
+  fit: string;
+  highlights: string[];
+  careInstructions: string[];
+  deliveryNote: string;
+  sizeGuide?: ProductSizeGuideRow[];
   isNew?: boolean;
   isSale?: boolean;
   isBestSeller?: boolean;
